@@ -1,0 +1,44 @@
+﻿<Window x:Class="GettingStarted_WPF_SmartDataGrid.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GettingStarted_WPF_SmartDataGrid"
+        xmlns:syncfusion="http://schemas.syncfusion.com/wpf"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Window.DataContext>
+        <local:ViewModel/>
+    </Window.DataContext>
+
+    <DockPanel>       
+        <syncfusion:SfSmartDataGrid x:Name="SmartGrid"
+                                    ItemsSource="{Binding OrderInfoCollection}"
+                                    AutoGenerateColumns="False"
+                                    CurrentUser="{Binding CurrentUser}"
+                                    Suggestions="{Binding AiSuggestions}"
+                                    EnableSmartActions="True"
+                                    HighlightBrush="Orange"
+                                    Prompt="Sort the Quantity column"
+                                    RowHeight="35"
+                                    HeaderRowHeight="40"
+                                    GridLinesVisibility="Horizontal"
+                                    AllowSorting="True"
+                                    AllowFiltering="True"
+                                    AllowGrouping="True"                                    
+                                    ColumnSizer="Star"
+                                    AssistViewRequest="OnAssistRequest">
+            <syncfusion:SfSmartDataGrid.Columns>
+                <syncfusion:GridNumericColumn MappingName="OrderID" HeaderText="Order ID" NumberDecimalDigits="0"/>
+                <syncfusion:GridTextColumn MappingName="CustomerName" HeaderText="Customer Name"/>
+                <syncfusion:GridTextColumn MappingName="ProductName" HeaderText="Product Name"/>
+                <syncfusion:GridDateTimeColumn MappingName="OrderDate" HeaderText="Order Date"/>
+                <syncfusion:GridNumericColumn MappingName="Quantity" NumberDecimalDigits="0"/>
+                <syncfusion:GridNumericColumn MappingName="Freight"/>
+                <syncfusion:GridTextColumn MappingName="ShipCity" HeaderText="Ship City"/>
+                <syncfusion:GridTextColumn MappingName="ShipCountry" HeaderText="Ship Country"/>
+                <syncfusion:GridTextColumn MappingName="PaymentStatus" HeaderText="Payment Status"/>
+            </syncfusion:SfSmartDataGrid.Columns>
+        </syncfusion:SfSmartDataGrid>
+    </DockPanel>
+</Window>
